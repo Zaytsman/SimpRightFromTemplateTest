@@ -9,8 +9,9 @@ The framework's conventions, which the sections below add to:
 
 ## Project
 
-<!-- Replace this section with what your project tests. -->
-Created from [SimpRightTemplate](https://github.com/Zaytsman/SimpRightTemplate) (`template` in `simpright.yml`): a TypeScript + Playwright framework for UI and API tests, with YAML scenarios checked by a validator. Its examples test the Toolshop demo app, logged out; replace them with your own. `/simpright-setup` sets the project up for your app and rewrites this file.
+API and UI tests for the Toolshop demo app ([practicesoftwaretesting.com](https://practicesoftwaretesting.com), API at api.practicesoftwaretesting.com), logged out, in TypeScript + Playwright, with YAML scenarios checked by a validator.
+
+Built on [SimpRightTemplate](https://github.com/Zaytsman/SimpRightTemplate) v0.4.0 (`template` in `simpright.yml`) and the [SimpRight Kit](https://github.com/Zaytsman/SimpRightKit) 0.4.0, with the parts scenarios, inspector, agents, CI, portal and wiki. `/simpright-setup` changes the parts; `/simpright-doctor` checks the setup.
 
 ## Commands
 
@@ -28,19 +29,34 @@ npm run check:step-titles         # step titles vs scenario steps, from a JSON r
 npm run doctor                    # simpright.yml and its parts, the core's imports, apply's files, the core vs SimpRightTemplate (reads GitHub)
 npm run apply -- --dry-run        # what the parts in simpright.yml need; without --dry-run, written
 npm run inspect:ui -- / --logged-out   # page inspector: data-test elements + accessibility tree
+npm run test-cases:build          # the portal's Test Cases data, from the scenarios
+npm run bugs:build                # the portal's Bugs data, from the bug files
+npm run portal:build              # the portal's config, from simpright.yml
 npm run report                    # open the last HTML report
 ```
 
-`validate:scenarios`, `check:step-titles`, `doctor` and `apply` come from the [SimpRight Kit](https://github.com/Zaytsman/SimpRightKit)'s npm packages (`@simpright/scenarios`, `simpright`; devDependencies pinned to one version and bumped together), and so do the scenario and bug schemas (`paths.scenarioSchema`, `paths.bugSchema`). `apply` also writes the kit's Claude Code skills into `.claude/` (`/simpright-setup`, `/simpright-doctor`; the QA agents with `parts.agents`) and records them in `.simpright/state.json`: never edit them by hand.
+After a change to `simpright.yml`: `npm run apply -- --dry-run`, then `npm run apply`, then `npm run doctor`.
+
+`validate:scenarios`, `check:step-titles`, `doctor`, `apply` and the portal's builds come from the [SimpRight Kit](https://github.com/Zaytsman/SimpRightKit)'s npm packages (`@simpright/scenarios`, `simpright`, `@simpright/portal`; devDependencies pinned to one version and bumped together), and so do the scenario and bug schemas (`paths.scenarioSchema`, `paths.bugSchema`).
+
+`apply` also writes the kit's Claude Code skills into `.claude/` (`/simpright-setup`, `/simpright-doctor`; the QA agents with `parts.agents`) and records them in `.simpright/state.json`: never edit them by hand.
 
 ## The app under test
 
-<!-- Replace this section with your app's facts: its login, where it keeps the token, what every page has, its quirks. -->
-- The examples test the Toolshop ([practicesoftwaretesting.com](https://practicesoftwaretesting.com), API at api.practicesoftwaretesting.com). The test-id attribute is `data-test`.
-- No login is set up (`src/config/project.ts`): every example runs logged out (`authMode: 'none'`, scenario role `guest`).
-- The demo site re-seeds every hour at :00 UTC; for a minute or two, calls can fail.
+- One environment, `TEST` (`src/envs/TEST.json`). The tests target the Toolshop ([practicesoftwaretesting.com](https://practicesoftwaretesting.com), API at api.practicesoftwaretesting.com). The test-id attribute is `data-test`.
+- No login is set up (`src/config/project.ts`): every test runs logged out (`authMode: 'none'`, scenario role `guest`). Roles: `default` (no user yet) and `guest`; no `.env` secrets.
+- The demo site re-seeds every hour at :00 UTC; for a minute or two, calls can fail with 500, and records get new ids.
+
+## Layout
+
+- The kit's folders: API contracts in `docs/api/contracts/`, user stories in `docs/user-stories/`, the agents' analyses in `docs/analysis/`, the wiki's pages in `docs/wiki/` (`Home.md` first; a new page needs a link from it).
+- The `/simpright-qa-<skill>` commands and their agents in `.claude/` come from the kit through `npm run apply` and are never edited by hand.
 
 ## CI
 
-- `pr-checks.yml` (`verify`): typecheck, scenario validation and `doctor --offline` on pull requests and pushes to `main` (offline: the template is its own reference; a project made from it can drop `--offline`). `tests.yml`: both projects, headless, on the same events and by hand; the HTML report is kept as an artifact.
+- The workflows in `.github/workflows/` and `.github/dependabot.yml` are generated by `npm run apply` from `simpright.yml`; never edit them by hand. After a change to `runs`, `ci` or `parts`, or a new folder under the tests: `npm run apply -- --dry-run`, then `npm run apply`.
+- `pr-checks.yml` (`verify`) on pull requests into `main`: typecheck, scenario validation, `doctor` and a build of the portal's pages. One branch, `main`.
+- Runs (each also by hand), reports published to GitHub Pages, 10 kept per run: `ui-regression` (weekdays 06:15 UTC, feeds the UI trend), `api-regression` (weekdays 02:15 UTC, the API trend), `smoke` (`@smoke`, both layers), `custom-ui` and `custom-api` (an area picked at each run). Health threshold 0% for both layers.
+- `publish-test-cases.yml` publishes the Test Cases and Bugs pages on a push to `main` that changes the scenarios or bugs; `publish-wiki.yml` copies `docs/wiki/` over the wiki; `squash-gh-pages.yml` squashes the `gh-pages` history monthly.
+- No secrets (`ci.secrets` is empty).
 - Every action is pinned to a full commit SHA with its version in a comment; every checkout sets `persist-credentials: false`; `npm ci` runs with `--ignore-scripts`. Secrets reach a step by name in its `env:`, never through `secrets: inherit`.

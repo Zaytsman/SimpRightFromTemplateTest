@@ -22,6 +22,10 @@ paths:
   uiTests: tests/ui
   pages: src/ui/pages                       # page objects; components/ and dialogs/ inside
   testData: src/data                        # TestConstants.ts, factories/<Area>Factory.ts
+  contracts: docs/api/contracts
+  userStories: docs/user-stories
+  analysis: docs/analysis
+  wiki: docs/wiki
 
 commands:
   typecheck: npm run typecheck
@@ -59,8 +63,8 @@ ids:
 # guest is a logged-out visitor: test.use({ authMode: 'none' }).
 roles: [default, guest]
 
-# The QA agents' facts, read by the kit's QA agents when parts.agents is on (it's off here; npm run apply then writes
-# the agents into .claude/).
+# The QA agents' facts, read by the kit's QA agents (parts.agents is on: npm run apply writes the agents into
+# .claude/).
 agents:
   api:
     exemplars:
@@ -127,7 +131,10 @@ agents:
 parts:
   scenarios: true                           # test-scenarios/ and bugs/, checked by validate:scenarios
   inspector: true                           # commands.inspectUi
-  ci: false                                 # the kit's CI part, off: the template's own CI in .github/ is hand-written
+  ci: true                                  # the kit's CI part: npm run apply writes the workflows in .github/ from ci and runs
+  agents: true
+  portal: { testCases: true, bugs: true }
+  wiki: true
 
 # The framework's core: the files a project gets from the template and keeps generic. A core code file imports only
 # other core files, the seams and packages (npm run doctor checks it); the app's code goes in the project's own files.
@@ -164,3 +171,38 @@ ci:
   branches: { default: main }
   node: 24                                  # every actions/setup-node step uses it
   secrets: []                               # names of the repository secrets the tests read, never values
+
+runs:
+  - id: ui-regression
+    label: UI regression
+    note: Latest nightly run
+    project: ui
+    schedule: 15 6 * * 1-5
+    trend: ui
+  - id: api-regression
+    label: API regression
+    note: Latest nightly run
+    project: api
+    schedule: 15 2 * * 1-5
+    trend: api
+  - id: smoke
+    label: Smoke
+    note: UI + API
+    project: all
+    grep: "@smoke"
+  - id: custom-ui
+    label: Custom UI
+    note: Latest custom run
+    project: ui
+    areaPicker: true
+  - id: custom-api
+    label: Custom API
+    note: Latest custom run
+    project: api
+    areaPicker: true
+
+portal:
+  title: SimpRightFromTemplateTest
+  healthThreshold:
+    ui: 0
+    api: 0
