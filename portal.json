@@ -1,0 +1,39 @@
+{
+  "formatVersion": 1,
+  "title": "SimpRightFromTemplateTest",
+  "repository": "https://github.com/Zaytsman/SimpRightFromTemplateTest",
+  "wiki": true,
+  "healthThreshold": {
+    "ui": 0,
+    "api": 0
+  },
+  "runs": [
+    {
+      "id": "ui-regression",
+      "label": "UI regression",
+      "note": "Latest nightly run",
+      "trend": "ui"
+    },
+    {
+      "id": "api-regression",
+      "label": "API regression",
+      "note": "Latest nightly run",
+      "trend": "api"
+    },
+    {
+      "id": "smoke",
+      "label": "Smoke",
+      "note": "UI + API"
+    },
+    {
+      "id": "custom-ui",
+      "label": "Custom UI",
+      "note": "Latest custom run"
+    },
+    {
+      "id": "custom-api",
+      "label": "Custom API",
+      "note": "Latest custom run"
+    }
+  ]
+}
