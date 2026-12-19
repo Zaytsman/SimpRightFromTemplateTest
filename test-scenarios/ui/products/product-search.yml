@@ -59,3 +59,13 @@ scenarios:
       - Search for a term of exactly 41 characters.
       - 'Verify no "Searched for:" caption is shown.'
       - Verify the product grid still shows the first page of all products.
+  - id: UI-010
+    name: "Fixes #5: search for \"50% off\" & `whoami` $(id) — it's text 🔧"
+    status: manual
+    role: guest
+    preconditions:
+      - 'The home page is open: "Practice Software Testing".'
+    steps:
+      - 'Search for "<b>$(whoami)</b>; echo ${GH_TOKEN} # not a comment".'
+      - "- a step with a leading dash: yes, key: value"
+      - Verify the caption shows the typed text as it is, \n and 'quotes' included.
