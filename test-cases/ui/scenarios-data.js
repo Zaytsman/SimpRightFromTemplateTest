@@ -3,8 +3,8 @@ window.SCENARIO_CATALOG = {
  "layer": "ui",
  "title": "UI Test Cases",
  "prefix": "UI",
- "generatedAt": "2026-12-19T17:15:52.316Z",
- "commit": "f5910d297c592cd4e90982925f255befac9d1de3",
+ "generatedAt": "2026-12-19T17:54:14.083Z",
+ "commit": "20992a88a67e7358f1898246060e99b214fc6b1a",
  "repoUrl": "https://github.com/Zaytsman/SimpRightFromTemplateTest",
  "branch": "main",
  "projectPath": "",
@@ -13,11 +13,11 @@ window.SCENARIO_CATALOG = {
  },
  "workflowUrl": "https://github.com/Zaytsman/SimpRightFromTemplateTest/actions/workflows/custom-ui.yml",
  "stats": {
-  "total": 7,
+  "total": 5,
   "automated": 5,
-  "manual": 2,
+  "manual": 0,
   "knownIssues": 0,
-  "automatedPct": 71
+  "automatedPct": 100
  },
  "tree": [
   {
@@ -37,20 +37,7 @@ window.SCENARIO_CATALOG = {
       "UI-002",
       "UI-003",
       "UI-004",
-      "UI-005",
-      "UI-006"
-     ]
-    },
-    {
-     "file": "test-scenarios/ui/products/product-test-suite.yml",
-     "name": "product-test-suite",
-     "label": "Product test suite",
-     "suite": "Product test suite",
-     "tags": [
-      "@products"
-     ],
-     "ids": [
-      "UI-011"
+      "UI-005"
      ]
     }
    ]
@@ -187,51 +174,6 @@ window.SCENARIO_CATALOG = {
     "@products"
    ],
    "yaml": "- id: UI-005\n  name: Search with a 41-character term is rejected\n  status: automated\n  automatedIn: tests/ui/products/product-search.spec.ts\n  role: guest\n  preconditions:\n    - The home page is open.\n  steps:\n    - Search for a term of exactly 41 characters.\n    - 'Verify no \"Searched for:\" caption is shown.'\n    - Verify the product grid still shows the first page of all products."
-  },
-  {
-   "id": "UI-006",
-   "name": "Search with no matching products shows the empty message",
-   "status": "manual",
-   "role": "guest",
-   "preconditions": [
-    "The home page is open."
-   ],
-   "steps": [
-    "Search for \"zzzqqq\".",
-    "Verify the message \"There are no products found.\" is shown.",
-    "Verify no product is shown."
-   ],
-   "ref": [],
-   "area": "products",
-   "areaLabel": "Products",
-   "file": "test-scenarios/ui/products/product-search.yml",
-   "fileLabel": "Product search",
-   "suite": "Product search",
-   "tags": [
-    "@products"
-   ],
-   "yaml": "- id: UI-006\n  name: Search with no matching products shows the empty message\n  status: manual\n  role: guest\n  preconditions:\n    - The home page is open.\n  steps:\n    - Search for \"zzzqqq\".\n    - Verify the message \"There are no products found.\" is shown.\n    - Verify no product is shown."
-  },
-  {
-   "id": "UI-011",
-   "name": "Search for the deleted project",
-   "status": "manual",
-   "role": "guest",
-   "steps": [
-    "Test Step 1",
-    "Test Step 2",
-    "Verify that steps executed successfully"
-   ],
-   "ref": [],
-   "area": "products",
-   "areaLabel": "Products",
-   "file": "test-scenarios/ui/products/product-test-suite.yml",
-   "fileLabel": "Product test suite",
-   "suite": "Product test suite",
-   "tags": [
-    "@products"
-   ],
-   "yaml": "- id: UI-011\n  name: Search for the deleted project\n  status: manual\n  role: guest\n  steps:\n    - Test Step 1\n    - Test Step 2\n    - Verify that steps executed successfully"
   }
  ]
 };
