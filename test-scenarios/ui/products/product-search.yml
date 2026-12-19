@@ -59,3 +59,13 @@ scenarios:
       - Search for a term of exactly 41 characters.
       - 'Verify no "Searched for:" caption is shown.'
       - Verify the product grid still shows the first page of all products.
+  - id: UI-009
+    name: Clearing the search shows all products again
+    status: manual
+    role: guest
+    preconditions:
+      - The home page is open.
+    steps:
+      - Search for "pliers".
+      - Clear the search.
+      - Verify the search caption is not shown.
