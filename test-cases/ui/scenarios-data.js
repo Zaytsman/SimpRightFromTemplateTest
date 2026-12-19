@@ -3,8 +3,8 @@ window.SCENARIO_CATALOG = {
  "layer": "ui",
  "title": "UI Test Cases",
  "prefix": "UI",
- "generatedAt": "2026-12-19T17:04:26.093Z",
- "commit": "4ce7c080125d362a9e7687a8cdb37b3a4fdae039",
+ "generatedAt": "2026-12-19T17:12:10.740Z",
+ "commit": "fc416da0972914eeb8565ed27539f59794d98c18",
  "repoUrl": "https://github.com/Zaytsman/SimpRightFromTemplateTest",
  "branch": "main",
  "projectPath": "",
@@ -13,11 +13,11 @@ window.SCENARIO_CATALOG = {
  },
  "workflowUrl": "https://github.com/Zaytsman/SimpRightFromTemplateTest/actions/workflows/custom-ui.yml",
  "stats": {
-  "total": 5,
+  "total": 6,
   "automated": 5,
-  "manual": 0,
+  "manual": 1,
   "knownIssues": 0,
-  "automatedPct": 100
+  "automatedPct": 83
  },
  "tree": [
   {
@@ -37,7 +37,8 @@ window.SCENARIO_CATALOG = {
       "UI-002",
       "UI-003",
       "UI-004",
-      "UI-005"
+      "UI-005",
+      "UI-006"
      ]
     }
    ]
@@ -174,6 +175,30 @@ window.SCENARIO_CATALOG = {
     "@products"
    ],
    "yaml": "- id: UI-005\n  name: Search with a 41-character term is rejected\n  status: automated\n  automatedIn: tests/ui/products/product-search.spec.ts\n  role: guest\n  preconditions:\n    - The home page is open.\n  steps:\n    - Search for a term of exactly 41 characters.\n    - 'Verify no \"Searched for:\" caption is shown.'\n    - Verify the product grid still shows the first page of all products."
+  },
+  {
+   "id": "UI-006",
+   "name": "Search with no matching products shows the empty message",
+   "status": "manual",
+   "role": "guest",
+   "preconditions": [
+    "The home page is open."
+   ],
+   "steps": [
+    "Search for \"zzzqqq\".",
+    "Verify the message \"There are no products found.\" is shown.",
+    "Verify no product is shown."
+   ],
+   "ref": [],
+   "area": "products",
+   "areaLabel": "Products",
+   "file": "test-scenarios/ui/products/product-search.yml",
+   "fileLabel": "Product search",
+   "suite": "Product search",
+   "tags": [
+    "@products"
+   ],
+   "yaml": "- id: UI-006\n  name: Search with no matching products shows the empty message\n  status: manual\n  role: guest\n  preconditions:\n    - The home page is open.\n  steps:\n    - Search for \"zzzqqq\".\n    - Verify the message \"There are no products found.\" is shown.\n    - Verify no product is shown."
   }
  ]
 };
