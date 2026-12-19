@@ -3,8 +3,8 @@ window.SCENARIO_CATALOG = {
  "layer": "ui",
  "title": "UI Test Cases",
  "prefix": "UI",
- "generatedAt": "2026-12-19T17:12:10.740Z",
- "commit": "fc416da0972914eeb8565ed27539f59794d98c18",
+ "generatedAt": "2026-12-19T17:15:52.316Z",
+ "commit": "f5910d297c592cd4e90982925f255befac9d1de3",
  "repoUrl": "https://github.com/Zaytsman/SimpRightFromTemplateTest",
  "branch": "main",
  "projectPath": "",
@@ -13,11 +13,11 @@ window.SCENARIO_CATALOG = {
  },
  "workflowUrl": "https://github.com/Zaytsman/SimpRightFromTemplateTest/actions/workflows/custom-ui.yml",
  "stats": {
-  "total": 6,
+  "total": 7,
   "automated": 5,
-  "manual": 1,
+  "manual": 2,
   "knownIssues": 0,
-  "automatedPct": 83
+  "automatedPct": 71
  },
  "tree": [
   {
@@ -39,6 +39,18 @@ window.SCENARIO_CATALOG = {
       "UI-004",
       "UI-005",
       "UI-006"
+     ]
+    },
+    {
+     "file": "test-scenarios/ui/products/product-test-suite.yml",
+     "name": "product-test-suite",
+     "label": "Product test suite",
+     "suite": "Product test suite",
+     "tags": [
+      "@products"
+     ],
+     "ids": [
+      "UI-011"
      ]
     }
    ]
@@ -199,6 +211,27 @@ window.SCENARIO_CATALOG = {
     "@products"
    ],
    "yaml": "- id: UI-006\n  name: Search with no matching products shows the empty message\n  status: manual\n  role: guest\n  preconditions:\n    - The home page is open.\n  steps:\n    - Search for \"zzzqqq\".\n    - Verify the message \"There are no products found.\" is shown.\n    - Verify no product is shown."
+  },
+  {
+   "id": "UI-011",
+   "name": "Search for the deleted project",
+   "status": "manual",
+   "role": "guest",
+   "steps": [
+    "Test Step 1",
+    "Test Step 2",
+    "Verify that steps executed successfully"
+   ],
+   "ref": [],
+   "area": "products",
+   "areaLabel": "Products",
+   "file": "test-scenarios/ui/products/product-test-suite.yml",
+   "fileLabel": "Product test suite",
+   "suite": "Product test suite",
+   "tags": [
+    "@products"
+   ],
+   "yaml": "- id: UI-011\n  name: Search for the deleted project\n  status: manual\n  role: guest\n  steps:\n    - Test Step 1\n    - Test Step 2\n    - Verify that steps executed successfully"
   }
  ]
 };

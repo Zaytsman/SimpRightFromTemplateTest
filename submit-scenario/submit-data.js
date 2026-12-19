@@ -15,7 +15,7 @@ window.SUBMIT_SCENARIO = {
   {
    "layer": "ui",
    "label": "UI",
-   "nextId": "UI-007",
+   "nextId": "UI-012",
    "areas": [
     {
      "area": "products",
@@ -25,6 +25,14 @@ window.SUBMIT_SCENARIO = {
        "file": "test-scenarios/ui/products/product-search.yml",
        "label": "Product search",
        "suite": "Product search",
+       "tags": [
+        "@products"
+       ]
+      },
+      {
+       "file": "test-scenarios/ui/products/product-test-suite.yml",
+       "label": "Product test suite",
+       "suite": "Product test suite",
        "tags": [
         "@products"
        ]
@@ -62,6 +70,11 @@ window.SUBMIT_SCENARIO = {
      "id": "UI-006",
      "name": "Search with no matching products shows the empty message",
      "file": "test-scenarios/ui/products/product-search.yml"
+    },
+    {
+     "id": "UI-011",
+     "name": "Search for the deleted project",
+     "file": "test-scenarios/ui/products/product-test-suite.yml"
     }
    ]
   },
