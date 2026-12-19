@@ -1,0 +1,33 @@
+# Temporary: what GitHub does with an issue form and with a pull request a workflow opens. To be removed.
+name: Scenario try-out
+on:
+  issues:
+    types: [opened, edited]
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+jobs:
+  try:
+    if: github.event.issue.state == 'open' && contains(github.event.issue.body, '### Scenario file')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: The body as the workflow gets it
+        run: node -e "console.log(JSON.stringify(JSON.parse(require('fs').readFileSync(process.env.GITHUB_EVENT_PATH,'utf8')).issue.body))"
+      - name: Open a pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ github.event.issue.number }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git switch -c "scenario/TRY-${NUMBER}"
+          echo "try-out ${NUMBER}" > try-out.txt
+          git add try-out.txt && git commit -qm "Try-out ${NUMBER}"
+          git push origin "HEAD:refs/heads/scenario/TRY-${NUMBER}"
+          gh pr create --base main --head "scenario/TRY-${NUMBER}" --title "Try-out ${NUMBER}" --body "Temporary; not to be merged."

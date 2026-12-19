@@ -1,0 +1,17 @@
+name: Submit a scenario
+description: "Temporary try-out for the SimpRight Kit's Submit Scenario."
+title: "Scenario: "
+body:
+  - type: input
+    id: file
+    attributes:
+      label: Scenario file
+    validations:
+      required: true
+  - type: textarea
+    id: scenario
+    attributes:
+      label: Scenario
+      render: yaml
+    validations:
+      required: true
