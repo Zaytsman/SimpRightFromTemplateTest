@@ -1,0 +1,12 @@
+# yaml-language-server: $schema=../../../node_modules/@simpright/scenarios/schemas/scenarios.schema.json
+suite: Brands API
+tags: ["@brands-api"]
+scenarios:
+  - id: API-0006
+    name: The brand list has an id, a name and a slug for each brand
+    ref: US-12
+    status: manual
+    steps:
+      - Send GET /brands.
+      - Verify the response status is 200.
+      - Verify every brand has an id, a name and a slug.

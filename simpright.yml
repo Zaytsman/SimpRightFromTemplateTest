@@ -49,7 +49,7 @@ ids:
   layers:
     ui: { prefix: UI, digits: 3 }
     api: { prefix: API, digits: 4 }
-  areas: [products]
+  areas: [products, brands]
   # Bug IDs: BUG-001, one number sequence for all bugs (validate:scenarios prints the next free one).
   # One bug per root cause: scenarios that hit the same defect name the same bug.
   bugs: { prefix: BUG, digits: 3 }
